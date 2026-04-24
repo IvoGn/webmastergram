@@ -20,10 +20,4 @@ class EventServiceProvider extends ServiceProvider
             app_path('Events/Listeners'),
         ];
     }
-
-    protected $listen = [
-        UserFollowed::class => [
-            SendNewFollowerNotification::class,
-        ],
-    ];
 }

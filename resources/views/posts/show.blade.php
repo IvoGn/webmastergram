@@ -37,28 +37,7 @@
                             <span class="font-semibold">{{ $post->liked_by_count }}</span> Likes
                         </div>
 
-                        @auth
-                            <div>
-                                @if($likedByMe)
-                                    <form method="post" action="{{ route('posts.unlike', $post) }}">
-                                        @csrf
-                                        @method('delete')
-                                        <x-primary-button>Unlike</x-primary-button>
-                                    </form>
-                                @else
-                                    <form method="post" action="{{ route('posts.like', $post) }}">
-                                        @csrf
-                                        <x-primary-button>Like</x-primary-button>
-                                    </form>
-                                @endif
-                            </div>
-                        @endauth
-
-                        @guest
-                            <div class="text-sm text-gray-600">
-                                Zum Liken bitte einloggen.
-                            </div>
-                        @endguest
+                        <x-like-button :liked="$likedByMe" :post-id="$post->id" />
                     </div>
                 </div>
             </div>

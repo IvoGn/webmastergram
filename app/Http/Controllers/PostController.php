@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StorePostRequest;
 use App\Models\Post;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -27,15 +28,12 @@ class PostController extends Controller
      * Validates the request data, stores the uploaded image
      * and creates a new post for the authenticated user.
      *
-     * @param  Request  $request
+     * @param  StorePostRequest  $request
      * @return RedirectResponse
      */
-    public function store(Request $request): RedirectResponse
+    public function store(StorePostRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'image' => ['required', 'image', 'max:4096'],
-            'caption' => ['nullable', 'string', 'max:1000'],
-        ]);
+        $validated = $request->validated();
 
         $path = $request->file('image')->store('posts', 'public');
 

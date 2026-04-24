@@ -5,36 +5,30 @@
                 Profil: {{ $user->username }}
             </h2>
 
-            @if(auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! auth()->user()->hasVerifiedEmail())
-                <span class="text-sm text-red-600">Du kannst nicht posten, deine E-Mail ist nicht verifiziert.</span>
-            @endif
+            <x-email-verification-warning />
 
+            @if(auth()->id() === $user->id)
             <a href="{{ route('posts.create') }}"
                class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md
                       font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50 transition">
                 Neuer Post
             </a>
+            @endif
         </div>
     </x-slot>
 
     <div class="py-6">
         <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
+            @if(session('status'))
+                <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                    <span class="block sm:inline">Post erfolgreich erstellt!</span>
+                </div>
+            @endif
+
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <div class="flex items-center gap-6">
-                    <div class="h-20 w-20 rounded-full bg-gray-200 overflow-hidden flex items-center justify-center">
-                        @if($user->avatar_path)
-                            <img src="{{ asset('storage/'.$user->avatar_path) }}"
-                                alt="Avatar"
-                                class="h-full w-full object-cover">
-                        @elseif($user->avatar_url)
-                            <img src="{{ $user->avatar_url }}"
-                                alt="Avatar"
-                                class="h-full w-full object-cover">
-                        @else
-                            <span class="text-gray-500 text-sm">Kein Avatar</span>
-                        @endif
-                    </div>
+                    <x-user-avatar :avatar-path="$user->avatar_path" :avatar-url="$user->avatar_url" />
 
                     <div class="flex-1">
                         <div class="text-lg font-semibold">{{ $user->username }}</div>
